@@ -1,0 +1,48 @@
+/* Toba Stones page shell: the game itself is one canvas, centred on a
+   deep-lake background and scaled to fit the window while keeping its
+   1280x800 shape. No fonts or images are loaded — everything is drawn. */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: #08161e radial-gradient(1200px 700px at 50% 30%, #12303f 0%, #08161e 70%);
+  font-family: Arial, Helvetica, sans-serif;
+  overflow: hidden;
+}
+
+#stage {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+}
+
+#game {
+  width: min(100%, calc((100vh - 24px) * 1.6));
+  aspect-ratio: 1280 / 800;
+  height: auto;
+  display: block;
+  border-radius: 14px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65), 0 0 0 2px rgba(233, 180, 76, 0.35);
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#fallback {
+  display: none;
+  color: #fdf6e3;
+  text-align: center;
+}
+
+.no-canvas #fallback {
+  display: block;
+}
